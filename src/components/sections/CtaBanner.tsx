@@ -75,6 +75,18 @@ export default function CtaBanner() {
           </address>
 
           <div className="cta-visit__map">
+            {/* Fallback shown if the map can't load (blockers, offline) */}
+            <a
+              className="cta-visit__map-fallback"
+              href={CONTACT.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={-1}
+              aria-hidden="true"
+            >
+              <PinIcon />
+              {t.cta.directions}
+            </a>
             <iframe
               src={CONTACT.mapsEmbedUrl}
               title={t.cta.mapTitle}

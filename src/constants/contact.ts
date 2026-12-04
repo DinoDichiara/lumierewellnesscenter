@@ -3,7 +3,7 @@
 // listing — search engines compare these character by character.
 
 const street = "611 N Virgil Ave";
-const unit = "Apt 406";
+const unit = "Unit 406";
 const city = "Los Angeles";
 const region = "CA";
 const postalCode = "90004";
@@ -36,8 +36,9 @@ export const CONTACT = {
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=" +
     encodeURIComponent(`${street}, ${city}, ${region} ${postalCode}`),
+  // Keyless Google Maps embed (the classic "output=embed" format).
   mapsEmbedUrl:
-    "https://www.google.com/maps?output=embed&z=16&q=" +
+    "https://maps.google.com/maps?t=m&z=16&ie=UTF8&iwloc=&output=embed&q=" +
     encodeURIComponent(`${street}, ${city}, ${region} ${postalCode}`),
 } as const;
 
