@@ -61,6 +61,9 @@ export const translations = {
       title: "Book your visit",
       sub: "Take the time you deserve. Message us and together we’ll find the perfect slot for you.",
       button: "Message us on WhatsApp",
+      visitLabel: "Visit us",
+      directions: "Get directions",
+      call: "Call us",
     },
     footer: {
       copy: "Lumiere Wellness Center. All rights reserved.",
@@ -145,6 +148,9 @@ export const translations = {
       title: "Reservá tu cita",
       sub: "Tomáte el tiempo que merecés.",
       button: "Escribinos por WhatsApp",
+      visitLabel: "Visitanos",
+      directions: "Cómo llegar",
+      call: "Llamanos",
     },
     footer: {
       copy: "Lumiere Wellness Center. Todos los derechos reservados.",

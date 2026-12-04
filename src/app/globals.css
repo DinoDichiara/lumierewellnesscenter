@@ -708,6 +708,59 @@ h1, h2, h3, h4 {
   line-height: 1.7;
 }
 
+/* CTA — studio location */
+.cta-location {
+  font-style: normal;
+  margin-top: 3rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid rgba(255,255,255,0.25);
+  max-width: 28rem;
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.cta-location__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.7);
+}
+
+.cta-location__address {
+  font-family: var(--font-brand);
+  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
+  line-height: 1.35;
+  color: var(--color-white);
+}
+
+.cta-location__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.5rem;
+}
+
+.cta-location__links a {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  color: rgba(255,255,255,0.9);
+  text-decoration: underline;
+  text-decoration-color: rgba(255,255,255,0.4);
+  text-underline-offset: 4px;
+  transition: color var(--transition), text-decoration-color var(--transition);
+}
+
+.cta-location__links a:hover {
+  color: var(--color-white);
+  text-decoration-color: var(--color-white);
+}
+
 /* ============================================================
    FOOTER
    ============================================================ */
@@ -747,6 +800,22 @@ h1, h2, h3, h4 {
 }
 
 .footer__links a:hover { color: var(--color-white); }
+
+.footer__address {
+  font-style: normal;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+
+.footer__address a {
+  color: rgba(255,255,255,0.6);
+  transition: color var(--transition);
+}
+
+.footer__address a:hover { color: var(--color-white); }
 
 .footer__copy {
   font-size: 0.75rem;

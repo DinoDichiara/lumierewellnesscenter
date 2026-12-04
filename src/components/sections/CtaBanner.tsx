@@ -1,6 +1,7 @@
 "use client";
 
 import { useLanguage } from "@/context/LanguageContext";
+import { CONTACT } from "@/constants/contact";
 
 export default function CtaBanner() {
   const { t, locale } = useLanguage();
@@ -34,6 +35,30 @@ export default function CtaBanner() {
             {/* {locale === "en" ? "Send us a text" : "Envianos un SMS"} */}
           </a>
         </div>
+
+        {/* ── Location ─────────────────────────────────────────── */}
+        <address className="cta-location">
+          <span className="cta-location__label">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            {t.cta.visitLabel}
+          </span>
+          <p className="cta-location__address">
+            {CONTACT.addressLine1}
+            <br />
+            {CONTACT.addressLine2}
+          </p>
+          <div className="cta-location__links">
+            <a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer">
+              {t.cta.directions} →
+            </a>
+            <a href={`tel:${CONTACT.phoneE164}`} aria-label={`${t.cta.call}: ${CONTACT.phoneDisplay}`}>
+              {CONTACT.phoneDisplay}
+            </a>
+          </div>
+        </address>
       </div>
     </section>
   );

@@ -6,18 +6,19 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle } from "lucide-react";
+import { CONTACT } from "@/constants/contact";
 
 const contactInfo = [
   {
     icon: MapPin,
     label: "Studio Location",
-    value: "611 N Virgil Ave - Apt 406",
+    value: CONTACT.addressLine1,
     sub: "Los Angeles, California",
   },
   {
     icon: Phone,
     label: "Phone",
-    value: "+1 645-333-2800",
+    value: CONTACT.phoneDisplay,
     sub: "Mon–Fri, 9am–6pm PT",
   },
   {

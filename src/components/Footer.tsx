@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
+import { CONTACT } from "@/constants/contact";
 
 export default function Footer() {
   const { t } = useLanguage();
@@ -44,6 +45,13 @@ export default function Footer() {
             </svg>
           </a>
         </div>
+
+        <address className="footer__address">
+          <a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer">
+            {CONTACT.addressLine1}, {CONTACT.addressLine2}
+          </a>
+          <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a>
+        </address>
 
         <p className="footer__copy">
           &copy; {new Date().getFullYear()} {t.footer.copy}
