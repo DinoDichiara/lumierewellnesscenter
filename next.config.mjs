@@ -7,6 +7,13 @@ const nextConfig = {
   env: {
     NEXT_PUBLIC_BASE_PATH: BASE_PATH,
   },
+  // Legacy template pages (fake contact form, placeholder portfolio) were retired.
+  async redirects() {
+    return [
+      { source: "/contact", destination: "/#contacto", permanent: true },
+      { source: "/portfolio", destination: "/", permanent: true },
+    ];
+  },
   images: {
     unoptimized: true, // requerido con output: export
     remotePatterns: [

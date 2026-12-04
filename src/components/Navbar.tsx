@@ -1,9 +1,10 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
+import { CONTACT } from "@/constants/contact";
 
 function GlobeIcon() {
   return (
@@ -26,6 +27,25 @@ function GlobeIcon() {
   );
 }
 
+export function PhoneIcon({ size = 16 }: { size?: number }) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
+    </svg>
+  );
+}
+
 export default function Navbar() {
   const { t, locale, toggle } = useLanguage();
   const pathname = usePathname();
@@ -34,6 +54,18 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const isHome = pathname === "/";
 
+  // Count in-site navigations so the back arrow never sends a visitor who
+  // landed directly on an inner page (from Instagram, Google…) off the site.
+  const navCount = useRef(-1);
+  useEffect(() => {
+    navCount.current += 1;
+  }, [pathname]);
+
+  const goBack = () => {
+    if (navCount.current > 0) router.back();
+    else router.push("/");
+  };
+
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -41,10 +73,10 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const closeMenu = () => {
+  const closeMenu = useCallback(() => {
     setMobileOpen(false);
     document.body.style.overflow = "";
-  };
+  }, []);
 
   const toggleMenu = () => {
     const next = !mobileOpen;
@@ -52,16 +84,25 @@ export default function Navbar() {
     document.body.style.overflow = next ? "hidden" : "";
   };
 
+  // Escape closes the mobile menu.
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") closeMenu();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [mobileOpen, closeMenu]);
+
   return (
     <header className={`nav${scrolled ? " scrolled" : ""}`} id="nav" role="banner">
       <div className="container nav__inner">
         {/* Mobile: back arrow on inner pages / logo on home. Desktop: always logo. */}
         {!isHome ? (
           <>
-            {/* Arrow — mobile only */}
             <button
-              onClick={() => router.back()}
-              aria-label="Go back"
+              onClick={goBack}
+              aria-label={locale === "en" ? "Go back" : "Volver"}
               className="nav__back-btn"
             >
               <svg
@@ -80,13 +121,12 @@ export default function Navbar() {
                 <path d="M12 19l-7-7 7-7" />
               </svg>
             </button>
-            {/* Logo — desktop only */}
-            <Link href="/" className="nav__logo nav__logo--desktop" aria-label="Lumiere Wellness Center">
+            <Link href="/" className="nav__logo nav__logo--desktop" aria-label={CONTACT.name}>
               Lumiere
             </Link>
           </>
         ) : (
-          <Link href="/" className="nav__logo" aria-label="Lumiere Wellness Center">
+          <Link href="/" className="nav__logo" aria-label={CONTACT.name}>
             Lumiere
           </Link>
         )}
@@ -102,40 +142,44 @@ export default function Navbar() {
                 {t.nav.book}
               </Link>
             </li>
+
+            {/* Contact block — mobile menu only */}
+            <li className="nav__menu-contact">
+              <a href={CONTACT.telHref} className="nav__menu-phone" onClick={closeMenu}>
+                <PhoneIcon size={16} />
+                {CONTACT.phoneDisplay}
+              </a>
+              <address className="nav__menu-address">
+                <span className="nav__menu-label">{t.nav.menuVisit}</span>
+                <a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer" onClick={closeMenu}>
+                  {CONTACT.addressLine1}
+                  <br />
+                  {CONTACT.addressLine2}
+                </a>
+              </address>
+            </li>
           </ul>
         </nav>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "0.75rem" }}>
+        {mobileOpen && <div className="nav__backdrop" onClick={closeMenu} aria-hidden="true" />}
+
+        <div className="nav__actions">
+          {/* Click-to-call: number on wide screens, icon on tablet/mobile */}
+          <a
+            href={CONTACT.telHref}
+            className="nav__phone"
+            aria-label={`${t.nav.callAria}: ${CONTACT.phoneDisplay}`}
+          >
+            <PhoneIcon size={16} />
+            <span className="nav__phone-number">{CONTACT.phoneDisplay}</span>
+          </a>
+
           {/* Language toggle */}
           <button
             onClick={toggle}
+            className="nav__lang"
             aria-label={locale === "en" ? "Switch to Spanish" : "Cambiar a inglés"}
             title={locale === "en" ? "Switch to Spanish" : "Cambiar a inglés"}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: "0.3rem",
-              background: "none",
-              border: "1.5px solid var(--color-primary)",
-              borderRadius: "100px",
-              padding: "0.3rem 0.7rem",
-              cursor: "pointer",
-              color: "var(--color-muted)",
-              fontFamily: "var(--font-ui)",
-              fontSize: "0.7rem",
-              fontWeight: 600,
-              letterSpacing: "0.1em",
-              textTransform: "uppercase",
-              transition: "border-color 0.3s ease, color 0.3s ease",
-            }}
-            onMouseEnter={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--color-accent)";
-              (e.currentTarget as HTMLButtonElement).style.color = "var(--color-accent)";
-            }}
-            onMouseLeave={(e) => {
-              (e.currentTarget as HTMLButtonElement).style.borderColor = "var(--color-primary)";
-              (e.currentTarget as HTMLButtonElement).style.color = "var(--color-muted)";
-            }}
           >
             <GlobeIcon />
             {locale === "en" ? "ES" : "EN"}

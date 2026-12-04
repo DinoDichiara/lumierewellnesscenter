@@ -23,7 +23,7 @@ export default function HeroSection() {
       </div>
 
       <div className="hero__img-wrap" aria-hidden="true">
-        <img src={IMAGES.hero} alt="Hero" />
+        <img src={IMAGES.hero} alt="" />
       </div>
     </section>
   );

@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { CONTACT } from "@/constants/contact";
+import { PhoneIcon } from "@/components/Navbar";
 
 type Service = {
   id: number;
@@ -21,15 +23,20 @@ type Props = {
 };
 
 export default function BookingModal({ service, locale, onClose }: Props) {
-  // Close on ESC
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  // Close on ESC; move keyboard focus into the dialog and restore it on close.
   useEffect(() => {
     if (!service) return;
+    const opener = document.activeElement as HTMLElement | null;
+    closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") onClose(); };
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      opener?.focus?.();
     };
   }, [service, onClose]);
 
@@ -54,7 +61,7 @@ export default function BookingModal({ service, locale, onClose }: Props) {
             {/* <span className="catalog-card__tag">{cat}</span> */}
             <h2 className="bmodal__title">{name}</h2>
           </div>
-          <button className="bmodal__close" onClick={onClose} aria-label="Close">
+          <button ref={closeRef} className="bmodal__close" onClick={onClose} aria-label={locale === "en" ? "Close" : "Cerrar"}>
             <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
               <line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" />
             </svg>
@@ -92,7 +99,7 @@ export default function BookingModal({ service, locale, onClose }: Props) {
           </span>
           <div className="bmodal__alt-btns">
             <a
-              href={`https://wa.me/16453332800?text=${waMsg}`}
+              href={`https://wa.me/${CONTACT.whatsappNumber}?text=${waMsg}`}
               target="_blank"
               rel="noopener noreferrer"
               className="bmodal__alt-btn"
@@ -102,7 +109,11 @@ export default function BookingModal({ service, locale, onClose }: Props) {
               </svg>
               WhatsApp
             </a>
-            <a href="sms:+16453332800" className="bmodal__alt-btn">
+            <a href={CONTACT.telHref} className="bmodal__alt-btn">
+              <PhoneIcon size={15} />
+              {locale === "en" ? "Call" : "Llamar"}
+            </a>
+            <a href={CONTACT.smsHref} className="bmodal__alt-btn">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
               </svg>

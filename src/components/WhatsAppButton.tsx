@@ -1,5 +1,7 @@
+import { CONTACT } from "@/constants/contact";
+
 export default function WhatsAppButton() {
-  const phoneNumber = "16453332800";
+  const phoneNumber = CONTACT.whatsappNumber;
   const message = "Hi! I'd like to book an appointment at Lumiere Wellness Center.";
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 

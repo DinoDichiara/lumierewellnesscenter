@@ -35,6 +35,9 @@
 
 html { scroll-behavior: smooth; font-size: 16px; }
 
+/* Anchored sections land below the fixed nav */
+[id] { scroll-margin-top: 88px; }
+
 body {
   font-family: var(--font-ui);
   background: var(--color-bg);
@@ -199,15 +202,85 @@ h1, h2, h3, h4 {
   color: var(--color-white) !important;
 }
 
+/* Right-hand cluster: phone · language · hamburger */
+.nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  position: relative;
+  z-index: 3;
+}
+
+/* Click-to-call */
+.nav__phone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  color: var(--color-dark);
+  white-space: nowrap;
+  transition: color var(--transition);
+}
+.nav__phone:hover { color: var(--color-accent); }
+.nav__phone svg { color: var(--color-accent); flex-shrink: 0; }
+
+/* Tablet & mobile: icon-only round button (44px touch target) */
+@media (max-width: 1099px) {
+  .nav__phone {
+    width: 44px;
+    height: 44px;
+    border: 1.5px solid var(--color-primary);
+    border-radius: 50%;
+  }
+  .nav__phone-number {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0,0,0,0); white-space: nowrap;
+  }
+}
+
+/* Language toggle */
+.nav__lang {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 36px;
+  background: none;
+  border: 1.5px solid var(--color-primary);
+  border-radius: 100px;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+  color: var(--color-muted);
+  font-family: var(--font-ui);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  transition: border-color var(--transition), color var(--transition);
+}
+.nav__lang:hover { border-color: var(--color-accent); color: var(--color-accent); }
+
 .nav__toggle {
   display: none;
   background: none;
   border: none;
   cursor: pointer;
-  padding: 0.25rem;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
   flex-direction: column;
+  align-items: center;
+  justify-content: center;
   gap: 5px;
 }
+
+/* Contact block inside the mobile menu (hidden on desktop) */
+.nav__menu-contact { display: none; }
+.nav__backdrop { display: none; }
 
 .nav__toggle span {
   display: block;
@@ -218,11 +291,13 @@ h1, h2, h3, h4 {
 }
 
 @media (max-width: 768px) {
+  .nav { padding-block: 0.6rem; }
   .nav__toggle { display: flex; }
 
   .nav__links {
     position: fixed;
     top: 0; right: -100%;
+    z-index: 2;
     height: 100dvh;
     width: min(320px, 85vw);
     background: var(--color-white);
@@ -230,19 +305,81 @@ h1, h2, h3, h4 {
     justify-content: center;
     align-items: flex-start;
     padding: 3rem 2.5rem;
-    gap: 2rem;
-    transition: right var(--transition);
+    gap: 1.5rem;
+    overflow-y: auto;
+    visibility: hidden; /* keeps closed-menu links out of the tab order */
+    transition: right var(--transition), visibility 0s linear 0.3s;
     box-shadow: -4px 0 24px rgba(58,46,40,0.12);
   }
 
-  .nav__links.open { right: 0; }
+  .nav__links.open {
+    right: 0;
+    visibility: visible;
+    transition: right var(--transition), visibility 0s;
+  }
 
   .nav__links a {
     font-size: 1rem;
     letter-spacing: 0.1em;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
   }
 
-  .nav__cta { margin-top: 1rem; }
+  .nav__cta { margin-top: 0.5rem; }
+
+  .nav__backdrop {
+    display: block;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100vw;
+    height: 100dvh;
+    z-index: 1;
+    background: rgba(58, 46, 40, 0.35);
+  }
+
+  .nav__menu-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    width: 100%;
+    margin-top: 0.75rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(209,186,157,0.45);
+  }
+
+  .nav__links a.nav__menu-phone {
+    gap: 0.6rem;
+    font-size: 1rem;
+    letter-spacing: 0.04em;
+    text-transform: none;
+    color: var(--color-dark);
+  }
+  .nav__menu-phone svg { color: var(--color-accent); }
+
+  .nav__menu-address {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+  .nav__menu-label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--color-accent);
+  }
+  .nav__links .nav__menu-address a {
+    display: block;
+    min-height: 0;
+    padding-block: 0.25rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+    text-transform: none;
+    color: var(--color-muted);
+  }
 }
 
 /* ============================================================
@@ -287,6 +424,8 @@ h1, h2, h3, h4 {
 
 .hero__title em { font-style: normal; color: var(--color-accent); }
 
+.hero__content > .btn { align-self: flex-start; }
+
 .hero__sub {
   font-size: 1.05rem;
   color: var(--color-muted);
@@ -312,7 +451,7 @@ h1, h2, h3, h4 {
     grid-template-columns: 1fr;
     grid-template-rows: auto 55vw;
   }
-  .hero__content { padding: calc(1rem + 1rem) var(--px) 2rem; }
+  .hero__content { padding: calc(80px + 1.5rem) var(--px) 2.5rem; }
   .hero__img-wrap .img-placeholder { min-height: 0; height: 100%; }
 }
 
@@ -708,57 +847,104 @@ h1, h2, h3, h4 {
   line-height: 1.7;
 }
 
-/* CTA — studio location */
-.cta-location {
-  font-style: normal;
-  margin-top: 3rem;
-  padding-top: 2.25rem;
-  border-top: 1px solid rgba(255,255,255,0.25);
-  max-width: 28rem;
-  margin-inline: auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
+/* CTA — Visit us (address + phone + map) */
+.cta-visit {
+  margin: 3.5rem auto 0;
+  max-width: 56rem;
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.22);
+  text-align: left;
 }
 
-.cta-location__label {
+.cta-visit__info {
+  font-style: normal;
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.6rem;
+}
+
+.cta-visit__label {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.8);
+}
+
+.cta-visit__row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.3rem;
+}
+
+.cta-visit__key {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   color: rgba(255,255,255,0.7);
 }
 
-.cta-location__address {
+.cta-visit__address {
   font-family: var(--font-brand);
-  font-size: clamp(1.35rem, 2.6vw, 1.7rem);
-  line-height: 1.35;
+  font-variant-numeric: lining-nums;
+  font-size: clamp(1.35rem, 2.4vw, 1.6rem);
+  line-height: 1.3;
   color: var(--color-white);
 }
 
-.cta-location__links {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 1.5rem;
+.cta-visit__phone {
+  font-variant-numeric: lining-nums;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 44px;
+  font-family: var(--font-brand);
+  font-size: clamp(1.45rem, 2.6vw, 1.75rem);
+  color: var(--color-white);
+  transition: opacity var(--transition);
 }
+.cta-visit__phone:hover { opacity: 0.85; }
 
-.cta-location__links a {
+.cta-visit__link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 0.85rem;
   letter-spacing: 0.04em;
-  color: rgba(255,255,255,0.9);
+  color: rgba(255,255,255,0.95);
   text-decoration: underline;
-  text-decoration-color: rgba(255,255,255,0.4);
+  text-decoration-color: rgba(255,255,255,0.45);
   text-underline-offset: 4px;
-  transition: color var(--transition), text-decoration-color var(--transition);
+  transition: text-decoration-color var(--transition);
+}
+.cta-visit__link:hover { text-decoration-color: var(--color-white); }
+
+.cta-visit__map {
+  min-height: 300px;
+  background: rgba(255,255,255,0.15);
 }
 
-.cta-location__links a:hover {
-  color: var(--color-white);
-  text-decoration-color: var(--color-white);
+.cta-visit__map iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  border: 0;
+  filter: grayscale(0.35) sepia(0.15);
+}
+
+@media (max-width: 720px) {
+  .cta-visit { grid-template-columns: 1fr; }
+  .cta-visit__map, .cta-visit__map iframe { min-height: 240px; }
 }
 
 /* ============================================================
@@ -811,8 +997,23 @@ h1, h2, h3, h4 {
 }
 
 .footer__address a {
-  color: rgba(255,255,255,0.6);
+  color: rgba(255,255,255,0.7);
   transition: color var(--transition);
+}
+
+.footer__address strong {
+  font-weight: 500;
+  color: rgba(255,255,255,0.85);
+  letter-spacing: 0.02em;
+}
+
+.footer__address a.footer__phone { display: inline-flex; align-items: center; min-height: 32px; }
+
+/* Leave room for the floating WhatsApp button on small screens */
+@media (max-width: 768px) {
+  .footer { padding-bottom: 6rem; }
+  .footer__inner { flex-direction: column; align-items: flex-start; }
+  .footer__links a { display: inline-block; padding-block: 0.5rem; }
 }
 
 .footer__address a:hover { color: var(--color-white); }

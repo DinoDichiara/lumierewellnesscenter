@@ -23,7 +23,7 @@ export default function Footer() {
 
         <div className="footer__social">
           <a
-            href="https://www.instagram.com/lumierewellnesscenter/"
+            href={CONTACT.instagram}
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram"
@@ -34,6 +34,7 @@ export default function Footer() {
               <circle cx="17.2" cy="6.8" r="0.9" fill="currentColor" stroke="none" />
             </svg>
           </a>
+          {/* TikTok hidden until there is a real profile URL (it pointed to tiktok.com).
           <a
             href="https://www.tiktok.com/"
             target="_blank"
@@ -43,14 +44,17 @@ export default function Footer() {
             <svg viewBox="0 0 24 24" fill="currentColor">
               <path d="M16.6 5.2c.8 1.1 2 1.9 3.4 2v2.7c-1.4 0-2.8-.4-4-1.2v6.4c0 3-2.4 5.4-5.4 5.4S5.2 18.1 5.2 15.1c0-2.8 2.1-5.1 4.8-5.4v2.8c-1.2.2-2.1 1.3-2.1 2.6 0 1.5 1.2 2.6 2.6 2.6s2.6-1.2 2.6-2.6V2.5h2.8c.1 1 .4 1.9.7 2.7z" />
             </svg>
-          </a>
+          </a> */}
         </div>
 
         <address className="footer__address">
+          <strong>{CONTACT.name}</strong>
           <a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer">
-            {CONTACT.addressLine1}, {CONTACT.addressLine2}
+            {CONTACT.addressLine1}
+            <br />
+            {CONTACT.addressLine2}
           </a>
-          <a href={`tel:${CONTACT.phoneE164}`}>{CONTACT.phoneDisplay}</a>
+          <a href={CONTACT.telHref} className="footer__phone">{CONTACT.phoneDisplay}</a>
         </address>
 
         <p className="footer__copy">
