@@ -20,9 +20,6 @@ type Props = {
   onClose: () => void;
 };
 
-const CALENDLY_URL =
-  "https://calendly.com/lumierewellnesscenter/30min?hide_gdpr_banner=1&background_color=fbf9ea&text_color=3a2e28&primary_color=b08175";
-
 export default function BookingModal({ service, locale, onClose }: Props) {
   // Close on ESC
   useEffect(() => {
@@ -54,7 +51,7 @@ export default function BookingModal({ service, locale, onClose }: Props) {
         {/* Header */}
         <div className="bmodal__header">
           <div>
-            <span className="catalog-card__tag">{cat}</span>
+            {/* <span className="catalog-card__tag">{cat}</span> */}
             <h2 className="bmodal__title">{name}</h2>
           </div>
           <button className="bmodal__close" onClick={onClose} aria-label="Close">
@@ -81,11 +78,10 @@ export default function BookingModal({ service, locale, onClose }: Props) {
         {/* Calendly embed */}
         <div className="bmodal__calendly-wrap">
           <iframe
-            src={CALENDLY_URL}
+            src={"https://calendly.com/lumierewellnesscenter/30min?hide_gdpr_banner=1&background_color=fbf9ea&text_color=3a2e28&primary_color=b08175"}
             className="bmodal__calendly"
             title={locale === "en" ? "Book an appointment" : "Reservar un turno"}
             loading="lazy"
-            frameBorder="0"
           />
         </div>
 
@@ -96,7 +92,7 @@ export default function BookingModal({ service, locale, onClose }: Props) {
           </span>
           <div className="bmodal__alt-btns">
             <a
-              href={`https://wa.me/12138032393?text=${waMsg}`}
+              href={`https://wa.me/16453332800?text=${waMsg}`}
               target="_blank"
               rel="noopener noreferrer"
               className="bmodal__alt-btn"
@@ -106,7 +102,7 @@ export default function BookingModal({ service, locale, onClose }: Props) {
               </svg>
               WhatsApp
             </a>
-            <a href="sms:+12138032393" className="bmodal__alt-btn">
+            <a href="sms:+16453332800" className="bmodal__alt-btn">
               <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
               </svg>

@@ -12,7 +12,7 @@ export default function AboutSection() {
       <div className="container">
         <div className="about__inner">
           <div className="about__img-wrap">
-            <img src={IMAGES.about} alt="" />
+            <img src={IMAGES.about} alt="About" />
           </div>
 
           <div className="about__content">

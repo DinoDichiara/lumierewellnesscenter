@@ -11,13 +11,13 @@ const contactInfo = [
   {
     icon: MapPin,
     label: "Studio Location",
-    value: "Los Angeles, California",
-    sub: "Exact address shared upon booking",
+    value: "611 N Virgil Ave - Apt 406",
+    sub: "Los Angeles, California",
   },
   {
     icon: Phone,
     label: "Phone",
-    value: "(213) 803-2393",
+    value: "+1 645-333-2800",
     sub: "Mon–Fri, 9am–6pm PT",
   },
   {

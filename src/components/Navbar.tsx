@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 
 function GlobeIcon() {
@@ -27,8 +28,11 @@ function GlobeIcon() {
 
 export default function Navbar() {
   const { t, locale, toggle } = useLanguage();
+  const pathname = usePathname();
+  const router = useRouter();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const isHome = pathname === "/";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -51,9 +55,41 @@ export default function Navbar() {
   return (
     <header className={`nav${scrolled ? " scrolled" : ""}`} id="nav" role="banner">
       <div className="container nav__inner">
-        <Link href="/" className="nav__logo" aria-label="Lumiere Wellness Center">
-          Lumiere
-        </Link>
+        {/* Mobile: back arrow on inner pages / logo on home. Desktop: always logo. */}
+        {!isHome ? (
+          <>
+            {/* Arrow — mobile only */}
+            <button
+              onClick={() => router.back()}
+              aria-label="Go back"
+              className="nav__back-btn"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="22"
+                height="22"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M19 12H5" />
+                <path d="M12 19l-7-7 7-7" />
+              </svg>
+            </button>
+            {/* Logo — desktop only */}
+            <Link href="/" className="nav__logo nav__logo--desktop" aria-label="Lumiere Wellness Center">
+              Lumiere
+            </Link>
+          </>
+        ) : (
+          <Link href="/" className="nav__logo" aria-label="Lumiere Wellness Center">
+            Lumiere
+          </Link>
+        )}
 
         <nav aria-label="Main navigation">
           <ul className={`nav__links${mobileOpen ? " open" : ""}`} id="nav-links" role="list">
